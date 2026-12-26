@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>C182 multiverse</title>
+<meta name="description" content="Fly a small Cessna behind a 747 through parallel universes: clear day, golden hour, snow, storm and night. Scrub the flight, split the screen, or take the controls.">
+<link rel="icon" href="/favicon.png">
+<link rel="canonical" href="https://swingdogstudios.com/multiverse/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ea;--dim:#c3c0b8;--deck:#1b1512;--line:#ffffff24;--hot:#ffd23c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#1b1512;color:var(--ink);font:500 15px/1.35 Barlow,system-ui,sans-serif}
+canvas{position:absolute;inset:0;display:block}
+#gl{touch-action:none;width:100%;height:100%}#panel,#needles{pointer-events:none}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 13px;border-radius:8px;cursor:pointer;white-space:nowrap}
+select{font:inherit;font-size:16px;color:var(--ink);background:#ffffff1f;border:0;min-height:44px;border-radius:8px;padding:0 10px}select option{background:#1b1512}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+#cap{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));max-width:min(62%,560px);pointer-events:none;text-shadow:0 1px 3px #000a,0 0 14px #0007}
+#cap h1{margin:0;font:600 clamp(18px,2.3vw,25px)/1.12 "Barlow Semi Condensed",Barlow,sans-serif}
+#cap p{margin:4px 0 0;font-size:14px;color:#fff}
+#pip{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));border:1px solid #fff9;border-radius:6px;pointer-events:none;box-shadow:0 4px 18px #0006}
+#pip span{position:absolute;left:0;right:0;top:100%;padding-top:4px;text-align:center;font-size:13px;text-shadow:0 1px 3px #000c}
+#rift{position:absolute;top:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none}
+#rift::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff}
+#rift::after{content:"";position:absolute;left:8px;top:38%;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0008}
+#ra,#rb{position:absolute;top:calc(38% + 36px);font-size:14px;font-weight:600;text-shadow:0 1px 4px #000c;white-space:nowrap;pointer-events:none}#ra{right:32px}#rb{left:32px}
+#stick{position:absolute;width:112px;height:112px;border-radius:50%;border:2px solid #fff8;background:#0003;pointer-events:none}#stick i{position:absolute;left:36px;top:36px;width:36px;height:36px;border-radius:50%;background:#fffd}
+#dock{position:absolute;left:0;right:0;bottom:0;background:var(--deck);border-top:1px solid #000;padding:4px max(8px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.row{display:flex;align-items:center;gap:4px}.sc{overflow-x:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}.sc>*{flex:none}
+#uni button{padding-left:8px;display:flex;align-items:center;gap:8px;color:var(--dim)}#uni i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff4}
+button[aria-pressed=true]{color:var(--ink);background:#ffffff1f}#uni button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--hot)}
+#play{width:48px;padding:0}#play svg{display:block;margin:auto}
+#bar{position:relative;flex:1;height:44px}#bar input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none}
+#bar input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p,0%),#ffffff3a var(--p,0%))}
+#bar input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p,0%),#ffffff3a var(--p,0%))}
+#bar input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--ink)}#bar input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--ink)}
+#marks b{position:absolute;top:31px;width:2px;height:6px;background:#fff7;pointer-events:none}
+#time{width:84px;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--dim)}
+#note{font-size:13px;color:var(--dim);padding:1px 8px 3px;text-align:center}
+.gap{width:1px;height:24px;background:var(--line);margin:0 4px}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:#1b1512;text-align:center;transition:opacity .5s;padding:24px}#load h2{margin:0;font:600 34px/1.05 "Barlow Semi Condensed",sans-serif}#load p{margin:0;color:var(--dim);max-width:34ch}#load div{height:4px;background:#fff2;border-radius:2px;overflow:hidden}#load div i{display:block;height:100%;width:4%;background:var(--hot)}
+[hidden]{display:none!important}
+@media(min-width:1400px){#dock{display:grid;grid-template-columns:auto 1fr;column-gap:12px}#dock .t{grid-column:1/-1;order:-1}#acts{justify-content:flex-end}#note{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-label="3D view of the flight"></canvas><canvas id="panel"></canvas><canvas id="needles"></canvas>
+<div id="pip" hidden><span>747, magnified</span></div>
+<div id="rift" hidden role="slider" tabindex="0" aria-label="Universe divider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><span id="ra"></span><span id="rb"></span></div>
+<div id="stick" hidden><i></i></div>
+<div id="cap"><h1 id="phase">747 crossing ahead</h1><p id="read"></p></div>
+<div id="dock">
+ <div class="row t"><button id="play" aria-label="Pause"></button><div id="bar"><input id="scrub" type="range" min="0" max="138.4" step="0.05" value="0" aria-label="Flight time"><div id="marks"></div></div><span id="time"></span></div>
+ <div class="row sc" id="uni" role="group" aria-label="Universe"></div>
+ <div class="row sc" id="acts"><button id="split" aria-pressed="false">Split worlds</button><select id="wake" aria-label="Scenario"></select><button id="fly" aria-pressed="false">Take the controls</button><span class="gap"></span><span class="row" id="views" role="group" aria-label="Camera"></span></div>
+ <div id="note">Illustrative reconstruction, not actual footage. Timeline and trajectory compressed.</div>
+</div>
+<div id="load"><h2>C182 multiverse</h2><p id="lt">Building the sky</p><div><i id="lb"></i></div></div>
+<script type="module">
+// The app's scripts read a global THREE; the site's own copy is an ES module.
+import * as THREE from '../vendor/three.module.min.js';
+self.THREE=THREE;
+for(const f of['flight','shaders','models','scenarios','cockpit','app']){const e=document.createElement('script');e.src=f+'.js';e.async=false;document.body.append(e);}
+</script>
+</body></html>
