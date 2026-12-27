@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>C182 multiverse</title>
-<meta name="description" content="Fly a small Cessna behind a 747 through parallel universes: clear day, golden hour, snow, storm and night. Scrub the flight, split the screen, or take the controls.">
+<meta name="description" content="See how wingtip vortices from a 747 can flip a small Cessna on final at MSP, and how to stay clear of them. Interactive 3D lesson you can scrub, watch from any side, or fly.">
 <link rel="icon" href="/favicon.png">
 <link rel="canonical" href="https://swingdogstudios.com/multiverse/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -25,6 +25,8 @@ select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid 
 #rift::after{content:"";position:absolute;left:8px;top:38%;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0008}
 #ra,#rb{position:absolute;top:calc(38% + 36px);font-size:14px;font-weight:600;text-shadow:0 1px 4px #000c;white-space:nowrap;pointer-events:none}#ra{right:32px}#rb{left:32px}
 #stick{position:absolute;width:112px;height:112px;border-radius:50%;border:2px solid #fff8;background:#0003;pointer-events:none}#stick i{position:absolute;left:36px;top:36px;width:36px;height:36px;border-radius:50%;background:#fffd}
+#tags b{position:absolute;transform:translate(-50%,-150%);font-size:14px;font-weight:600;white-space:nowrap;padding:2px 8px;border-radius:5px;background:#1b1512d9;pointer-events:none}#tags .u{transform:translate(-50%,50%)}
+#card{position:absolute;left:0;right:0;margin:auto;width:min(480px,calc(100% - 24px));padding:14px 16px;border-radius:12px;background:#1b1512f2;box-shadow:0 8px 30px #0008}#card h2{margin:0 0 4px;font:600 21px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}#card p{margin:0 0 10px;font-size:16px;line-height:1.42}#go{background:var(--hot);color:#1b1512;font-weight:600}
 #dock{position:absolute;left:0;right:0;bottom:0;background:var(--deck);border-top:1px solid #000;padding:4px max(8px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 .row{display:flex;align-items:center;gap:4px}.sc{overflow-x:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}.sc>*{flex:none}
 #uni button{padding-left:8px;display:flex;align-items:center;gap:8px;color:var(--dim)}#uni i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff4}
@@ -48,11 +50,13 @@ button[aria-pressed=true]{color:var(--ink);background:#ffffff1f}#uni button[aria
 <div id="rift" hidden role="slider" tabindex="0" aria-label="Universe divider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><span id="ra"></span><span id="rb"></span></div>
 <div id="stick" hidden><i></i></div>
 <div id="cap"><h1 id="phase">747 crossing ahead</h1><p id="read"></p></div>
+<div id="tags"><b id="l1" hidden>Cessna (enlarged)</b><b id="l2" hidden>747’s flight path</b><b id="l3" class="u" hidden>Sinking wake</b><b id="l4" class="u" hidden>747 touched down here</b></div>
+<section id="card" hidden aria-live="polite"><h2 id="ch"></h2><p id="cp"></p><button id="go">Keep flying</button></section>
 <div id="dock">
  <div class="row t"><button id="play" aria-label="Pause"></button><div id="bar"><input id="scrub" type="range" min="0" max="138.4" step="0.05" value="0" aria-label="Flight time"><div id="marks"></div></div><span id="time"></span></div>
  <div class="row sc" id="uni" role="group" aria-label="Universe"></div>
- <div class="row sc" id="acts"><button id="split" aria-pressed="false">Split worlds</button><select id="wake" aria-label="Scenario"></select><button id="fly" aria-pressed="false">Take the controls</button><span class="gap"></span><span class="row" id="views" role="group" aria-label="Camera"></span></div>
- <div id="note">Illustrative reconstruction, not actual footage. Timeline and trajectory compressed.</div>
+ <div class="row sc" id="acts"><select id="wake" aria-label="Scenario"></select><button id="les">Lesson</button><button id="vort">Show vortices</button><button id="split" aria-pressed="false">Split worlds</button><button id="fly" aria-pressed="false">Take the controls</button><span class="gap"></span><span class="row" id="views" role="group" aria-label="Camera"></span></div>
+ <div id="note">Illustrative reconstruction at Minneapolis–St Paul (MSP), not actual footage. Timeline and trajectory compressed. For awareness, not flight training.</div>
 </div>
 <div id="load"><h2>C182 multiverse</h2><p id="lt">Building the sky</p><div><i id="lb"></i></div></div>
 <script type="module">
